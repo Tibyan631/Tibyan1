@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>أكاديمية تبيان | TIBYAN Academy</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f7f4eb;
+      color: #163e32;
+      line-height: 1.8;
+    }
+
+    header {
+      background: #123e31;
+      color: white;
+      padding: 16px 6%;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 48px 20px;
+      background: radial-gradient(
+        ellipse at top, #fffdf6, #e6eee4
+      );
+      border-bottom: 1px solid #d5c395;
+    }
+
+    .mark {
+      font-size: 44px;
+      color: #b18b35;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 58px);
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin: 12px 0;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 12px auto;
+    }
+
+    button, .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 19px;
+      font: inherit;
+      cursor: pointer;
+      background: #d8b65e;
+      color: #15382e;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .secondary {
+      background: #e4ebe4;
+      color: #123e31;
+    }
+
+    .wrap {
+      max-width: 1150px;
+      margin: auto;
+      padding: 24px 16px;
+    }
+
+    .features, .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .feature, .plan {
+      background: white;
+      border: 1px solid #d8dfd3;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .feature {
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .plan {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 14px #123e310a;
+    }
+
+    .plan button {
+      margin-top: auto;
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: bold;
+      color: #9a7222;
+    }
+
+    .muted {
+      color: #586b61;
+      font-size: 14px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+
+    .filters .active {
+      background: #123e31;
+      color: white;
+    }
+
+    dialog {
+      width: min(94%, 500px);
+      border: 1px solid #c7d2c4;
+      border-radius: 18px;
+      padding: 24px;
+      color: #173c30;
+    }
+
+    dialog::backdrop {
+      background: #102d25aa;
+    }
+
+    input {
+      font: inherit;
+      border: 1px solid #aebdb1;
+      border-radius: 8px;
+      padding: 9px;
+      width: 100%;
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      background: #123e31;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>TIBYAN Academy</header>
+
+  <section class="hero">
+    <div class="mark">☾ ✦</div>
+    <div dir="ltr">TIBYAN Academy</div>
+    <h1>أكاديمية تبيان</h1>
+    <h2>نُعلّمه القرآن حبًّا، ونرافقه فيه خُلُقًا وعملًا.</h2>
+    <p>
+      نغرس في قلب طفلك حب القرآن، ونعلمه التلاوة
+      الصحيحة والفهم والتدبر بأسلوب تربوي يراعي قدراته.
+    </p>
+    <a class="btn" href="#plans">تصفح الباقات</a>
+  </section>
+
+  <main class="wrap">
+
+    <div class="features">
+      <div class="feature">📖 تحفيظ القرآن</div>
+      <div class="feature">🌿 تلاوة وفهم وتدبّر</div>
+      <div class="feature">🤍 تربية قرآنية</div>
+    </div>
+
+    <section id="plans">
+      <h2>باقات الاشتراك الشهرية</h2>
+      <p class="muted">اختر الباقة المناسبة لاحتياجاتك</p>
+
+      <div class="filters" id="filters"></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+  </main>
+
+  <footer>أكاديمية تبيان · TIBYAN Academy</footer>
+
+  <dialog id="contact">
+    <h2>طلب الاشتراك</h2>
+    <p id="chosen"></p>
+
+    <form id="subscription">
+      <label>
+        اسم الطالب
+        <input id="student" required>
+      </label>
+
+      <label>
+        اسم ولي الأمر
+        <input id="parent" required>
+      </label>
+
+      <button type="submit">متابعة عبر واتساب</button>
+      <button type="button" class="secondary"
+        onclick="document.getElementById('contact').close()">
+        إغلاق
+      </button>
+    </form>
+  </dialog>
+
+  <script>
+    const whatsapp = "201062860653";
+
+    const plans = [
+      {count: 1, minutes: 45, price: 0, trial: true},
+      {count: 8, minutes: 30, price: 275},
+      {count: 12, minutes: 30, price: 415},
+      {count: 16, minutes: 30, price: 550},
+      {count: 20, minutes: 30, price: 670},
+      {count: 4, minutes: 45, price: 210},
+      {count: 8, minutes: 45, price: 410},
+      {count: 12, minutes: 45, price: 600},
+      {count: 4, minutes: 60, price: 275},
+      {count: 8, minutes: 60, price: 550},
+      {count: 12, minutes: 60, price: 800},
+      {count: 20, minutes: 60, price: 1300}
+    ];
+
+    const $ = id => document.getElementById(id);
+    let filter = 0;
+    let selected = null;
+
+    function title(p) {
+      return p.trial
+        ? "حلقة تجريبية مجانية"
+        : `باقة ${p.count} حلقات · ${p.minutes} دقيقة · 1 طالب`;
+    }
+
+    function el(tag, text, cls) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (cls) node.className = cls;
+      return node;
+    }
+
+    function render() {
+      const filters = $("filters");
+      const cards = $("cards");
+
+      filters.replaceChildren();
+      cards.replaceChildren();
+
+      [0, 30, 45, 60].forEach(n => {
+        const b = el(
+          "button",
+          n ? `${n} دقيقة` : "الكل",
+          n === filter ? "active" : "secondary"
+        );
+
+        b.onclick = () => {
+          filter = n;
+          render();
+        };
+
+        filters.append(b);
+      });
+
+      plans.forEach(p => {
+        if (filter && p.minutes !== filter) return;
+
+        const card = el("article", undefined, "plan");
+
+        card.append(
+          el("h3", title(p)),
+          el("div",
+            p.price ? `${p.price} ج.م / شهريًا` : "مجانًا",
+            "price"
+          ),
+          el("p", `${p.count} حصة · ${p.minutes} دقيقة للحصة`),
+          el("p", "طالب واحد بالحصة", "muted")
+        );
+
+        const button = el("button", "اشترك الآن");
+
+        button.onclick = () => {
+          selected = p;
+          $("chosen").textContent = title(p);
+          $("contact").showModal();
+        };
+
+        card.append(button);
+        cards.append(card);
+      });
+    }
+
+    $("subscription").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!selected) return;
+
+      const message =
+        `السلام عليكم، أريد الاشتراك في ${title(selected)}\n` +
+        `السعر: ${selected.price} جنيه مصري\n` +
+        `اسم الطالب: ${$("student").value}\n` +
+        `اسم ولي الأمر: ${$("parent").value}`;
+
+      const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+      window.location.href = url;
+    });
+
+    render();
+  </script>
+
+</body>
+</html>
